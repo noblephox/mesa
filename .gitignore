@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# WXT build outputs
+.output/
+.wxt/
+
+# Preview & misc builds
+dist/
+*.zip
+*.xpi
+*.crx
+
+# Environment & local overrides
+.env
+.env.*
+!.env.example
+local.env
+
+# Secrets
+.magic/
+
+# OS / Editor
+.DS_Store
+*.log

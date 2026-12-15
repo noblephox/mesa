@@ -1,0 +1,44 @@
+@import "tailwindcss";
+@source "..";
+@source "../../preview";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom subtle scrollbars */
+.mesa-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.mesa-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.mesa-scroll::-webkit-scrollbar-thumb {
+  background: rgba(142, 142, 152, 0.28);
+  border-radius: 9999px;
+}
+
+.mesa-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(142, 142, 152, 0.45);
+}

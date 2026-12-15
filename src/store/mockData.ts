@@ -1,0 +1,168 @@
+import type { MesaState } from '@/types/mesa';
+
+export const PROFILE_COLORS = [
+  '#F59E0B', // Amber
+  '#10B981', // Emerald
+  '#3B82F6', // Blue
+  '#8B5CF6', // Violet
+  '#EC4899', // Rose
+  '#06B6D4', // Cyan
+] as const;
+
+export const INITIAL_MESA_STATE: MesaState = {
+  enabled: true,
+  mode: 'rules',
+  activeProfileId: 'tokyo-edge',
+  profiles: [
+    {
+      id: 'tokyo-edge',
+      name: 'Tokyo Edge',
+      protocol: 'socks5',
+      host: '103.21.244.12',
+      port: 1080,
+      color: '#F59E0B',
+      region: 'JP · NRT',
+      latencyMs: 38,
+      auth: { username: 'mesa_jp', password: '••••••••' },
+      notes: 'Primary low-latency SOCKS5 egress node',
+    },
+    {
+      id: 'frankfurt-lab',
+      name: 'Frankfurt Lab',
+      protocol: 'https',
+      host: 'proxy-eu.internal.net',
+      port: 8443,
+      color: '#3B82F6',
+      region: 'DE · FRA',
+      latencyMs: 64,
+      auth: { username: 'ops', password: '••••••••' },
+      notes: 'EU staging & corporate sandbox gateway',
+    },
+    {
+      id: 'local-mitm',
+      name: 'Local Inspect',
+      protocol: 'http',
+      host: '127.0.0.1',
+      port: 8080,
+      color: '#10B981',
+      region: 'Localhost',
+      latencyMs: 2,
+      notes: 'Local mitmproxy / Burp Suite debugger',
+    },
+    {
+      id: 'us-west-res',
+      name: 'US-West Node',
+      protocol: 'socks5',
+      host: '198.51.100.44',
+      port: 1085,
+      color: '#8B5CF6',
+      region: 'US · SFO',
+      latencyMs: 112,
+      notes: 'West coast geo-testing endpoint',
+    },
+  ],
+  rules: [
+    {
+      id: 'rule-1',
+      pattern: '*.internal.dev',
+      matchType: 'wildcard',
+      target: 'frankfurt-lab',
+      enabled: true,
+      label: 'Internal dev cluster',
+    },
+    {
+      id: 'rule-2',
+      pattern: 'api.staging.example.com',
+      matchType: 'domain',
+      target: 'local-mitm',
+      enabled: true,
+      label: 'Inspect staging API',
+    },
+    {
+      id: 'rule-3',
+      pattern: '*.geo-test.org',
+      matchType: 'wildcard',
+      target: 'us-west-res',
+      enabled: true,
+      label: 'US geo checks',
+    },
+    {
+      id: 'rule-4',
+      pattern: 'github.com',
+      matchType: 'domain',
+      target: 'direct',
+      enabled: true,
+      label: 'Always direct',
+    },
+    {
+      id: 'rule-5',
+      pattern: '^cdn[0-9]+\\.media\\.net$',
+      matchType: 'regex',
+      target: 'tokyo-edge',
+      enabled: false,
+      label: 'Media CDN nodes',
+    },
+  ],
+  bypassList: [
+    'localhost',
+    '127.0.0.1',
+    '::1',
+    '*.local',
+    '10.0.0.0/8',
+    '192.168.0.0/16',
+  ],
+  preferences: {
+    remoteDns: true,
+    blockWebRtcLeak: true,
+    fallbackToDirect: false,
+    showBadgeColor: true,
+    theme: 'dark',
+  },
+  activity: [
+    {
+      id: 'act-1',
+      timestamp: '23:54:18',
+      host: 'api.internal.dev',
+      target: 'frankfurt-lab',
+      ruleLabel: '*.internal.dev',
+      latencyMs: 62,
+      status: 'proxied',
+    },
+    {
+      id: 'act-2',
+      timestamp: '23:54:12',
+      host: 'github.com',
+      target: 'direct',
+      ruleLabel: 'Rule: Always direct',
+      latencyMs: 19,
+      status: 'direct',
+    },
+    {
+      id: 'act-3',
+      timestamp: '23:53:47',
+      host: 'api.staging.example.com',
+      target: 'local-mitm',
+      ruleLabel: 'Inspect staging API',
+      latencyMs: 3,
+      status: 'proxied',
+    },
+    {
+      id: 'act-4',
+      timestamp: '23:52:55',
+      host: 'localhost:3000',
+      target: 'direct',
+      ruleLabel: 'Bypass list',
+      latencyMs: 1,
+      status: 'direct',
+    },
+    {
+      id: 'act-5',
+      timestamp: '23:51:30',
+      host: 'us.geo-test.org',
+      target: 'us-west-res',
+      ruleLabel: '*.geo-test.org',
+      latencyMs: 118,
+      status: 'proxied',
+    },
+  ],
+};
